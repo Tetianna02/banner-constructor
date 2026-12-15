@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Локальний вебконструктор рекламних банерів з шаблонами, редагуванням, збереженням проєкту та експортом PNG.">
+    <title>Конструктор банерів - Рукавичка</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="assets/catalog.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <img
+            class="brand-mark"
+            src="assets/rukavychka-official-dark.svg"
+            width="152"
+            height="36"
+            alt="Рукавичка">
+        </div>
+        <span class="header-divider" aria-hidden="true"></span>
+        <h1>Конструктор банерів</h1>
+        <div class="header-actions">
+          <button id="open-project-top" class="header-button" type="button">
+            ▢&nbsp; Мої проєкти
+          </button>
+          <span id="save-status" class="save-status" role="status"
+            >Готово до редагування</span
+          >
+          <button id="save-project-top" class="header-button" type="button">
+            Зберегти проєкт
+          </button>
+          <button id="preview-banner" class="header-button" type="button">
+            ◉&nbsp; Перегляд
+          </button>
+          <button id="export-png" class="primary-button" type="button">
+            ↓&nbsp; Експорт PNG
+          </button>
+        </div>
+      </header>
+
+      <nav class="tool-row" aria-label="Інструменти конструктора">
+        <button id="undo" type="button" disabled aria-label="Скасувати дію">
+          ↶ <span>Скасувати</span>
+        </button>
+        <button id="redo" type="button" disabled aria-label="Повторити дію">
+          ↷ <span>Повторити</span>
+        </button>
+        <span class="tool-divider" aria-hidden="true"></span>
+        <button id="add-text" type="button">T&nbsp; + Текст</button>
+        <button id="add-photo" type="button">▧&nbsp; + Фото</button>
+        <input
+          id="photo-input"
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+          hidden
+          aria-label="Оберіть фото">
+        <label class="sr-only" for="shape-type">Тип фігури</label>
+        <select id="shape-type" title="Тип фігури">
+          <option value="rect">Прямокутник</option>
+          <option value="round-rect">Заокруглений блок</option>
+          <option value="square">Квадрат</option>
+          <option value="circle">Коло</option>
+          <option value="ellipse">Овал</option>
+          <option value="triangle">Трикутник</option>
+          <option value="diamond">Ромб</option>
+          <option value="star">Зірка</option>
+          <option value="hexagon">Шестикутник</option>
+          <option value="heart">Серце</option>
+          <option value="arrow">Стрілка</option>
+          <option value="line">Лінія</option>
+        </select>
+        <button id="add-shape" type="button">▢&nbsp; + Фігура</button>
+        <button id="quick-fill" type="button">✦&nbsp; Швидке заповнення</button>
+        <span class="tool-divider" aria-hidden="true"></span>
+        <button id="check-banner" type="button">
+          ✓&nbsp; Перевірити банер
+        </button>
+        <label class="sr-only" for="format-select">Формат банера</label>
+        <select id="format-select">
+          <option value="post">Допис · 1080 × 1080</option>
+          <option value="story">Історія · 1080 × 1920</option>
+          <option value="banner">Банер · 1200 × 628</option>
+        </select>
+      </nav>
+
+      <main class="workspace">
+        <aside class="side-panel left-panel" aria-label="Шаблони та шари">
+          <section class="templates-section" aria-labelledby="templates-title">
+            <h2 id="templates-title" class="section-title section-title-accent">
+              Шаблони
+            </h2>
+            <div class="template-grid">
+              <button
+                type="button"
+                class="template-card is-active"
+                data-template="sale"
+                aria-pressed="true">
+                <span class="template-preview preview-sale"
+                  ><span>АКЦІЯ<br>ТИЖНЯ</span
+                  ><img src="assets/coffee-product.png" alt=""></span>
+                <span class="template-caption">Акція</span>
+              </button>
+              <button
+                type="button"
+                class="template-card"
+                data-template="new"
+                aria-pressed="false">
+                <span class="template-preview preview-new"
+                  ><span>НОВИНКА</span
+                  ><img src="assets/apple-product.png" alt=""></span>
+                <span class="template-caption">Новинка</span>
+              </button>
+              <button
+                type="button"
+                class="template-card"
+                data-template="discount"
+                aria-pressed="false">
+                <span class="template-preview preview-discount"
+                  ><span>ЗНИЖКА<br>−25%</span
+                  ><img src="assets/cheese-product.png" alt=""></span>
+                <span class="template-caption">Знижка</span>
+              </button>
+              <button
+                type="button"
+                class="template-card"
+                data-template="opening"
+                aria-pressed="false">
+                <span class="template-preview preview-opening"
+                  ><span>ВІДКРИТТЯ<br>МАГАЗИНУ!</span
+                  ><img src="assets/store-opening.png" alt=""></span>
+                <span class="template-caption">Відкриття</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="library-section" aria-labelledby="library-title">
+            <h2 id="library-title" class="section-title">Готові елементи</h2>
+            <div class="library-grid">
+              <button type="button" data-preset="discount">
+                −25% <span>Знижка</span>
+              </button>
+              <button type="button" data-preset="new">
+                NEW <span>Новинка</span>
+              </button>
+              <button type="button" data-preset="cta">
+                Купити <span>Кнопка</span>
+              </button>
+              <button type="button" data-preset="delivery">
+                🚚 <span>Доставка</span>
+              </button>
+            </div>
+            <h3 class="library-subtitle">Мої набори</h3>
+            <div
+              id="custom-presets"
+              class="custom-presets"
+              aria-label="Збережені власні набори"></div>
+          </section>
+
+          <section class="layers-section" aria-labelledby="layers-title">
+            <h2 id="layers-title" class="section-title">Шари</h2>
+            <p class="small-help">Позначте шари, які хочете зберегти разом.</p>
+            <button
+              id="save-custom-preset"
+              type="button"
+              class="secondary-action"
+              disabled>
+              ＋ Зберегти вибрані як набір
+            </button>
+            <ul
+              id="layer-list"
+              class="layer-list"
+              aria-label="Елементи банера"></ul>
+          </section>
+          <div class="left-bottom">
+            <button id="import-project" type="button" class="outline-button">
+              ↑&nbsp; Імпортувати проєкт
+            </button>
+            <input
+              id="project-input"
+              type="file"
+              accept=".json,application/json"
+              hidden
+              aria-label="Оберіть файл проєкту JSON">
+          </div>
+        </aside>
+
+        <section class="canvas-panel" aria-label="Робоче полотно">
+          <div id="canvas-stage" class="canvas-stage">
+            <canvas
+              id="banner-canvas"
+              width="1080"
+              height="1080"
+              tabindex="0"
+              aria-label="Редагований банер. Клацніть елемент, перетягніть його або змініть розмір маркерами. Shift і клік вибирають кілька елементів."
+              >Ваш браузер не підтримує Canvas.</canvas
+            >
+          </div>
+          <div class="canvas-bottom">
+            <div class="zoom-control" aria-label="Масштаб полотна">
+              <button id="zoom-out" type="button" aria-label="Зменшити масштаб">
+                −
+              </button>
+              <output id="zoom-value">100%</output>
+              <button id="zoom-in" type="button" aria-label="Збільшити масштаб">
+                +
+              </button>
+            </div>
+            <div class="canvas-actions">
+              <button
+                id="duplicate-element"
+                type="button"
+                disabled
+                title="Дублювати вибраний елемент"
+                aria-label="Дублювати вибраний елемент">
+                ▣
+              </button>
+              <button
+                id="delete-element"
+                type="button"
+                disabled
+                title="Видалити вибраний елемент"
+                aria-label="Видалити вибраний елемент">
+                ♲
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside
+          class="side-panel right-panel"
+          aria-labelledby="properties-title">
+          <h2 id="properties-title" class="section-title">
+            Властивості елемента
+          </h2>
+          <div id="selected-summary" class="selected-summary">
+            Виберіть елемент на банері або у списку шарів
+          </div>
+
+          <div id="text-properties" class="property-group" hidden>
+            <label for="text-content">Текст</label>
+            <textarea id="text-content" rows="2"></textarea>
+            <p id="bound-text-help" class="small-help" hidden>
+              Це значення змінюється в блоці «Дані акції» нижче.
+            </p>
+            <div class="two-fields">
+              <div>
+                <label for="font-family">Шрифт</label
+                ><select id="font-family">
+                  <option value="Arial">Arial</option>
+                  <option value="Arial Black">Arial Black</option>
+                  <option value="Verdana">Verdana</option>
+                  <option value="Tahoma">Tahoma</option>
+                  <option value="Trebuchet MS">Trebuchet MS</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Times New Roman">Times New Roman</option>
+                  <option value="Courier New">Courier New</option>
+                  <option value="Impact">Impact</option>
+                  <option value="Segoe UI">Segoe UI</option>
+                  <option value="Calibri">Calibri</option>
+                  <option value="Cambria">Cambria</option>
+                  <option value="Palatino Linotype">Palatino Linotype</option>
+                  <option value="Comic Sans MS">Comic Sans MS</option>
+                </select>
+              </div>
+              <div>
+                <label for="font-size">Розмір</label
+                ><input
+                  id="font-size"
+                  type="number"
+                  min="12"
+                  max="300"
+                  step="1">
+              </div>
+            </div>
+            <div class="format-buttons" aria-label="Оформлення тексту">
+              <button
+                id="font-bold"
+                type="button"
+                aria-pressed="false"
+                title="Жирний текст">
+                <strong>B</strong>
+              </button>
+              <button
+                id="font-italic"
+                type="button"
+                aria-pressed="false"
+                title="Курсив">
+                <em>I</em>
+              </button>
+              <button
+                type="button"
+                data-align="left"
+                aria-pressed="false"
+                title="По лівому краю">
+                ☰
+              </button>
+              <button
+                type="button"
+                data-align="center"
+                aria-pressed="false"
+                title="По центру">
+                ≡
+              </button>
+              <button
+                type="button"
+                data-align="right"
+                aria-pressed="false"
+                title="По правому краю">
+                ☷
+              </button>
+            </div>
+            <label for="text-color">Колір тексту</label>
+            <div class="color-field">
+              <input id="text-color" type="color"><output
+                id="text-color-value"></output>
+            </div>
+          </div>
+
+          <div id="shape-properties" class="property-group" hidden>
+            <label for="shape-color">Колір фігури</label>
+            <div class="color-field">
+              <input id="shape-color" type="color"><output
+                id="shape-color-value"></output>
+            </div>
+          </div>
+          <div id="image-properties" class="property-group" hidden>
+            <h3>Налаштування фото</h3>
+            <label for="image-fit">Розміщення в рамці</label>
+            <select id="image-fit">
+              <option value="contain">Показати ціле фото</option>
+              <option value="cover">Заповнити рамку</option>
+            </select>
+            <label for="image-zoom"
+              >Масштаб фото <output id="image-zoom-value">100%</output></label
+            >
+            <input
+              id="image-zoom"
+              type="range"
+              min="100"
+              max="300"
+              value="100">
+            <label for="image-offset-x">Зсув ліворуч / праворуч</label>
+            <input
+              id="image-offset-x"
+              type="range"
+              min="-100"
+              max="100"
+              value="0">
+            <label for="image-offset-y">Зсув угору / вниз</label>
+            <input
+              id="image-offset-y"
+              type="range"
+              min="-100"
+              max="100"
+              value="0">
+            <label for="image-rotation"
+              >Поворот фото <output id="image-rotation-value">0°</output></label
+            >
+            <input
+              id="image-rotation"
+              type="range"
+              min="-180"
+              max="180"
+              value="0">
+            <button id="image-reset" type="button" class="secondary-action">
+              Скинути налаштування фото
+            </button>
+            <button
+              id="crop-photo"
+              type="button"
+              class="secondary-action"
+              aria-pressed="false">
+              Пересунути фото в рамці
+            </button>
+            <p class="small-help">
+              У цьому режимі тягніть саме фото. Повторне натискання повертає
+              пересування рамки.
+            </p>
+          </div>
+
+          <div id="layout-properties" class="property-group" hidden>
+            <h3>Розташування і розмір</h3>
+            <div class="two-fields">
+              <div>
+                <label for="element-x">X</label
+                ><input id="element-x" type="number" min="0" step="1">
+              </div>
+              <div>
+                <label for="element-y">Y</label
+                ><input id="element-y" type="number" min="0" step="1">
+              </div>
+              <div>
+                <label for="element-width">Ширина</label
+                ><input id="element-width" type="number" min="30" step="1">
+              </div>
+              <div>
+                <label for="element-height">Висота</label
+                ><input id="element-height" type="number" min="30" step="1">
+              </div>
+            </div>
+            <label for="element-opacity"
+              >Прозорість <output id="opacity-value">100%</output></label
+            >
+            <input
+              id="element-opacity"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="100">
+            <button id="center-element" type="button" class="secondary-action">
+              Вирівняти по центру полотна
+            </button>
+          </div>
+          <div id="selection-tools" class="property-group" hidden>
+            <h3>Кілька елементів</h3>
+            <p class="small-help">
+              Shift + клік на полотні або у списку шарів додає елемент до
+              вибору.
+            </p>
+            <div class="selection-actions">
+              <button id="group-elements" type="button">Групувати</button>
+              <button id="ungroup-elements" type="button">Розгрупувати</button>
+            </div>
+            <div
+              class="selection-actions"
+              aria-label="Вирівнювання вибраних елементів">
+              <button type="button" data-align-selection="left">Ліворуч</button>
+              <button type="button" data-align-selection="center">
+                По центру
+              </button>
+              <button type="button" data-align-selection="right">
+                Праворуч
+              </button>
+              <button type="button" data-align-selection="top">Зверху</button>
+              <button type="button" data-align-selection="middle">
+                Посередині
+              </button>
+              <button type="button" data-align-selection="bottom">Знизу</button>
+            </div>
+          </div>
+
+          <div class="property-group background-group">
+            <h3>Фон банера</h3>
+            <div class="background-colors" aria-label="Колір фону">
+              <button
+                type="button"
+                data-bg="#ff6900"
+                style="--swatch: #ff6900"
+                aria-label="Помаранчевий фон"
+                title="Помаранчевий"></button>
+              <button
+                type="button"
+                data-bg="#fff0db"
+                style="--swatch: #fff0db"
+                aria-label="Кремовий фон"
+                title="Кремовий"></button>
+              <button
+                type="button"
+                data-bg="#e73335"
+                style="--swatch: #e73335"
+                aria-label="Червоний фон"
+                title="Червоний"></button>
+              <button
+                type="button"
+                data-bg="#3f6b31"
+                style="--swatch: #3f6b31"
+                aria-label="Зелений фон"
+                title="Зелений"></button>
+              <input
+                id="background-color"
+                type="color"
+                aria-label="Власний колір фону"
+                title="Власний колір фону">
+            </div>
+          </div>
+
+          <div class="property-group palette-group">
+            <h3>Готові палітри</h3>
+            <div class="palette-grid" aria-label="Кольорова палітра банера">
+              <button type="button" data-palette="orange">
+                <span class="palette-dots"><i></i><i></i><i></i></span
+                >Помаранчева
+              </button>
+              <button type="button" data-palette="berry">
+                <span class="palette-dots"><i></i><i></i><i></i></span>Ягідна
+              </button>
+              <button type="button" data-palette="forest">
+                <span class="palette-dots"><i></i><i></i><i></i></span>Лісова
+              </button>
+              <button type="button" data-palette="night">
+                <span class="palette-dots"><i></i><i></i><i></i></span>Нічна
+              </button>
+            </div>
+          </div>
+
+          <div class="property-group sale-data">
+            <h3>Дані акції</h3>
+            <div class="two-fields">
+              <div>
+                <label for="old-price">Стара ціна</label
+                ><input id="old-price" type="number" min="0" step="0.01">
+              </div>
+              <div>
+                <label for="new-price">Нова ціна</label
+                ><input id="new-price" type="number" min="0" step="0.01">
+              </div>
+            </div>
+            <p id="discount-result" class="small-help">
+              Знижка розраховується автоматично
+            </p>
+            <label for="period">Період</label>
+            <input id="period" type="text" maxlength="60">
+          </div>
+          <button id="save-project" class="save-project-button" type="button">
+            ▣&nbsp; Зберегти проєкт
+          </button>
+          <p class="small-help save-help">
+            JSON-файл для подальшого редагування
+          </p>
+        </aside>
+      </main>
+      <footer class="app-footer">
+        <span id="footer-status">Шаблон: Акція · 1080 × 1080</span>
+      </footer>
+    </div>
+    <dialog
+      id="preview-dialog"
+      class="preview-dialog"
+      aria-labelledby="preview-title">
+      <div class="preview-heading">
+        <h2 id="preview-title">Попередній перегляд банера</h2>
+        <button id="close-preview" type="button" aria-label="Закрити перегляд">
+          ×
+        </button>
+      </div>
+      <img id="preview-image" alt="Готовий банер без маркерів редагування">
+    </dialog>
+    <dialog
+      id="preset-dialog"
+      class="preset-dialog"
+      aria-labelledby="preset-dialog-title">
+      <form id="preset-form">
+        <h2 id="preset-dialog-title">Новий готовий набір</h2>
+        <p>
+          Вибрані шари збережуться разом з їхніми кольорами, текстом і фото.
+        </p>
+        <label for="preset-name">Назва набору</label>
+        <input
+          id="preset-name"
+          name="preset-name"
+          type="text"
+          maxlength="40"
+          required
+          placeholder="Наприклад, моя акція">
+        <div class="preset-dialog-actions">
+          <button id="preset-cancel" type="button">Скасувати</button
+          ><button type="submit">Зберегти набір</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog
+      id="validation-dialog"
+      class="validation-dialog"
+      aria-labelledby="validation-title">
+      <div class="preview-heading">
+        <h2 id="validation-title">Перевірка банера</h2>
+        <button
+          id="close-validation"
+          type="button"
+          aria-label="Закрити перевірку">
+          ×
+        </button>
+      </div>
+      <p id="validation-summary" role="status"></p>
+      <ul id="validation-list"></ul>
+      <p class="validation-note">
+        Автоматична перевірка знаходить типові проблеми. Перед використанням
+        перегляньте готовий банер.
+      </p>
+      <div class="validation-actions">
+        <button id="validation-done" type="button">
+          Повернутися до редагування</button
+        ><button id="export-anyway" type="button" hidden>
+          Експортувати попри це
+        </button>
+      </div>
+    </dialog>
+    <dialog
+      id="quick-fill-dialog"
+      class="preset-dialog"
+      aria-labelledby="quick-fill-title">
+      <form id="quick-fill-form">
+        <h2 id="quick-fill-title">Створити банер із даних товару</h2>
+        <p>
+          Поточний банер заміниться новим шаблоном. Попередній можна повернути
+          кнопкою «Скасувати».
+        </p>
+        <label for="quick-template">Шаблон</label>
+        <select id="quick-template" name="template">
+          <option value="sale">Акція</option>
+          <option value="new">Новинка</option>
+          <option value="discount">Знижка</option>
+        </select>
+        <label for="quick-name">Назва товару</label>
+        <input
+          id="quick-name"
+          name="name"
+          type="text"
+          maxlength="120"
+          required>
+        <div class="two-fields">
+          <div>
+            <label for="quick-old-price">Стара ціна, грн</label
+            ><input
+              id="quick-old-price"
+              name="old-price"
+              type="number"
+              min="0.01"
+              step="0.01"
+              required>
+          </div>
+          <div>
+            <label for="quick-new-price">Нова ціна, грн</label
+            ><input
+              id="quick-new-price"
+              name="new-price"
+              type="number"
+              min="0"
+              step="0.01"
+              required>
+          </div>
+        </div>
+        <label for="quick-period">Період акції</label>
+        <input
+          id="quick-period"
+          name="period"
+          type="text"
+          maxlength="60"
+          required>
+        <label for="quick-photo">Фото товару (необов’язково)</label>
+        <input
+          id="quick-photo"
+          name="photo"
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif">
+        <p id="quick-fill-error" class="form-error" role="alert" hidden></p>
+        <div class="preset-dialog-actions">
+          <button id="quick-fill-cancel" type="button">Скасувати</button
+          ><button type="submit">Створити банер</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
